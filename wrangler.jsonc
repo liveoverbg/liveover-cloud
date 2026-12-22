@@ -1,0 +1,8 @@
+{
+  "name": "liveover-cloud",
+  "compatibility_date": "2026-12-22",
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "single-page-application"
+  }
+}

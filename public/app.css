@@ -1,1 +1,25 @@
-*{box-sizing:border-box}html,body{margin:0;background:#000;color:#00f2ea;font-family:system-ui,sans-serif}main{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}h1{font-size:clamp(24px,8vw,40px);margin:0}
+:root {
+  color-scheme: dark;
+  background: #000;
+  color: #00f2ea;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+body { margin: 0; }
+.opening {
+  box-sizing: border-box;
+  min-block-size: 100vh;
+  min-block-size: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px)
+    env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+}
+h1 {
+  margin: 0;
+  padding-inline: 1rem;
+  font-size: clamp(1.75rem, 8vw, 3rem);
+  line-height: 1.15;
+  font-weight: 800;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
