@@ -16,15 +16,15 @@
 </head>
 <body>
   <style>
-body{margin:0;background:#000;color:#fff;font-family:system-ui,sans-serif}
-.feed-shell{position:fixed;inset:0;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);box-sizing:border-box;background:#000}
+body{margin:0;background:#09182b;color:#fff;font-family:system-ui,sans-serif}
+.feed-shell{position:fixed;inset:0;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);box-sizing:border-box;background:#09182b}
 .feed-top{display:flex;justify-content:center;align-items:center;gap:24px;min-height:48px}
 .feed-top a{color:#aaa;font-size:15px}.feed-top a[aria-current="page"]{border-bottom:2px solid #00F2EA;padding:10px 0}
 .feed-empty{flex:1;display:grid;place-items:center;color:#aaa;font-size:14px}
-.feed-nav{display:flex;justify-content:space-around;align-items:center;min-height:58px;border-top:1px solid #222;font-size:11px}
+.feed-nav{display:flex;justify-content:space-around;align-items:center;min-height:58px;background:#0c1e35;border-top:1px solid #112846;font-size:11px}
 .feed-nav a{display:grid;justify-items:center;gap:4px}.feed-nav b{font-size:23px;font-weight:500}.feed-nav .active{color:#00F2EA}
 .feed-top a,.feed-nav a{color:inherit;text-decoration:none;min-height:44px;display:grid;place-content:center;text-align:center}.feed-nav a{flex:1}.feed-top a[aria-current="page"]{color:#fff}.feed-nav a[aria-current="page"]{color:#00F2EA}
-.feed-empty .create-menu{width:min(90%,360px);display:grid;gap:12px}.create-menu a,.create-menu button{display:grid;place-items:center;min-height:44px;background:#111;color:white;border:1px solid #444;border-radius:12px;text-decoration:none;font:inherit}.create-menu video{width:100%;max-height:45dvh;object-fit:contain}.create-menu p{margin:0;text-align:center}
+.feed-empty .create-menu{width:min(90%,360px);display:grid;gap:12px}.create-menu a,.create-menu button{display:grid;place-items:center;min-height:44px;background:#112846;color:white;border:1px solid #0c1e35;border-radius:12px;text-decoration:none;font:inherit}.create-menu video{width:100%;max-height:45dvh;object-fit:contain}.create-menu p{margin:0;text-align:center}
 </style>
 <main class="feed-shell"><header class="feed-top"><a href="#feed/live">LIVE</a><a href="#feed/following">Following</a><a href="#feed/for-you" aria-current="page">For You</a></header><section class="feed-empty">Все още няма видеа</section><nav class="feed-nav" aria-label="Основна навигация"><a href="#feed/for-you" aria-current="page">Лента</a><a href="#shop">SHOP</a><a href="#camera">Създай</a><a href="#messages">Входящи</a><a href="#profile">Профил</a></nav></main>
 <script>
