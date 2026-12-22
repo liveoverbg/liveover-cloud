@@ -19,11 +19,15 @@
 body{margin:0;background:#000;color:#fff;font-family:system-ui,sans-serif}
 .feed-shell{position:fixed;inset:0;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);box-sizing:border-box;background:#000}
 .feed-top{display:flex;justify-content:center;align-items:center;gap:24px;min-height:48px}
-.feed-top span{color:#aaa;font-size:15px}.feed-top strong{border-bottom:2px solid #00F2EA;padding:10px 0}
+.feed-top a{color:#aaa;font-size:15px}.feed-top a[aria-current="page"]{border-bottom:2px solid #00F2EA;padding:10px 0}
 .feed-empty{flex:1;display:grid;place-items:center;color:#aaa;font-size:14px}
 .feed-nav{display:flex;justify-content:space-around;align-items:center;min-height:58px;border-top:1px solid #222;font-size:11px}
-.feed-nav span{display:grid;justify-items:center;gap:4px}.feed-nav b{font-size:23px;font-weight:500}.feed-nav .active{color:#00F2EA}
+.feed-nav a{display:grid;justify-items:center;gap:4px}.feed-nav b{font-size:23px;font-weight:500}.feed-nav .active{color:#00F2EA}
+.feed-top a,.feed-nav a{color:inherit;text-decoration:none;min-height:44px;display:grid;place-content:center;text-align:center}.feed-nav a{flex:1}.feed-top a[aria-current="page"]{color:#fff}.feed-nav a[aria-current="page"]{color:#00F2EA}
 </style>
-<main class="feed-shell"><header class="feed-top"><span>LIVE</span><span>Following</span><strong>For You</strong></header><section class="feed-empty">Все още няма видеа</section><nav class="feed-nav" aria-label="Основна навигация"><span class="active"><b>⌂</b>Лента</span><span><b>▣</b>SHOP</span><span><b>＋</b>Създай</span><span><b>▤</b>Входящи</span><span><b>♙</b>Профил</span></nav></main>
+<main class="feed-shell"><header class="feed-top"><a href="#feed/live">LIVE</a><a href="#feed/following">Following</a><a href="#feed/for-you" aria-current="page">For You</a></header><section class="feed-empty">Все още няма видеа</section><nav class="feed-nav" aria-label="Основна навигация"><a href="#feed/for-you" aria-current="page">Лента</a><a href="#shop">SHOP</a><a href="#camera">Създай</a><a href="#messages">Входящи</a><a href="#profile">Профил</a></nav></main>
+<script>
+(()=>{const pages={"#feed/for-you":"Все още няма видеа","#feed/live":"LIVE — все още няма активни предавания","#feed/following":"Following — все още няма видеа","#shop":"SHOP — каталогът още не е свързан","#camera":"Създаване — камерата още не е свързана","#messages":"Входящи — услугата още не е свързана","#profile":"Профил — входът още не е свързан"};function render(){const route=Object.hasOwn(pages,location.hash)?location.hash:"#feed/for-you";document.querySelector(".feed-empty").textContent=pages[route];document.querySelector(".feed-top").style.visibility=route.startsWith("#feed/")?"visible":"hidden";document.querySelectorAll(".feed-shell a").forEach(a=>{const active=a.getAttribute("href")===route||(a.closest(".feed-nav")&&a.getAttribute("href")==="#feed/for-you"&&route.startsWith("#feed/"));if(active)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});}addEventListener("hashchange",render);render();})();
+</script>
 </body>
 </html>
