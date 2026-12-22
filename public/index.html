@@ -15,6 +15,15 @@
   <script type="module" src="/app.js"></script>
 </head>
 <body>
-  <main class="opening"><h1>LIVE ∞ OVER</h1></main>
+  <style>
+body{margin:0;background:#000;color:#fff;font-family:system-ui,sans-serif}
+.feed-shell{position:fixed;inset:0;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);box-sizing:border-box;background:#000}
+.feed-top{display:flex;justify-content:center;align-items:center;gap:24px;min-height:48px}
+.feed-top span{color:#aaa;font-size:15px}.feed-top strong{border-bottom:2px solid #00F2EA;padding:10px 0}
+.feed-empty{flex:1;display:grid;place-items:center;color:#aaa;font-size:14px}
+.feed-nav{display:flex;justify-content:space-around;align-items:center;min-height:58px;border-top:1px solid #222;font-size:11px}
+.feed-nav span{display:grid;justify-items:center;gap:4px}.feed-nav b{font-size:23px;font-weight:500}.feed-nav .active{color:#00F2EA}
+</style>
+<main class="feed-shell"><header class="feed-top"><span>LIVE</span><span>Following</span><strong>For You</strong></header><section class="feed-empty">Все още няма видеа</section><nav class="feed-nav" aria-label="Основна навигация"><span class="active"><b>⌂</b>Лента</span><span><b>▣</b>SHOP</span><span><b>＋</b>Създай</span><span><b>▤</b>Входящи</span><span><b>♙</b>Профил</span></nav></main>
 </body>
 </html>
