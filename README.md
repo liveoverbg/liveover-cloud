@@ -41,9 +41,10 @@ No original liveOVER Diamond/GUILD/League/MVP badge or shield graphics,
 progression schema, transaction engine or authoritative events are included.
 No HEART ME/GUILD implementation, approved shield assets, progression
 thresholds, or membership lifecycle rules exist in this repository; Diamond and
-GUILD rules must not be fabricated. No Multi-Guest projector/layout code or
-approved geometry references are present, so room layouts cannot be inferred or
-claimed as verified.
+GUILD rules must not be fabricated. No Multi-Guest projector/layout code or local copies of the supplied original
+recordings are present. The user-supplied selector and PK visual bounds are not
+projector dimensions and have not been independently measured against source
+frames; layout behavior cannot be inferred or claimed as verified.
 No native iOS or Android projects/builds, store listing assets, privacy/terms
 URLs, or app-store compliance metadata are present. The user-supplied TikTok
 video and PDF reference URLs could not be retrieved in this environment, so no
