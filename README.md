@@ -1,13 +1,12 @@
-# liveOVER Cloud Web App
+# LiveOver
 
-A minimal standalone PWA shell for Cloudflare Workers Static Assets. No backend,
-production data, authentication, user accounts, or payment integrations.
+**Official application / Safari / Home Screen PWA: [liveover.net](https://liveover.net/).**
 
-- Install the pinned tools with `npm ci`.
-- Check the asset bundle without deploying with
-  `npx wrangler deploy --dry-run --outdir /tmp/liveover-cloud-dry-run`.
-- Once deployment is authorized, Workers Builds uses the `main` branch, root
-  path, no build command, and `npx wrangler deploy`.
+This public repository mirrors the verified, publicly delivered PWA bootstrap, manifest,
+icons and fonts of the live application. The Cloudflare static preview redirects to
+the canonical HTTPS origin; it is not a separate app, backend or user database.
+Production service and data remain on the existing liveOVER server.
 
-The black-and-cyan text icons are placeholders. The service worker does not
-intercept network requests, persist app data, or reload the page.
+PWA identity: /app; start URL /; scope /; display standalone.
+Only the published frontend assets are synchronized. No credentials, account
+records, payments, SQLite, production data or server implementation are included.

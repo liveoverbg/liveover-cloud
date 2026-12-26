@@ -1,34 +1,239 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="bg">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#000000">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="liveOVER">
-  <title>liveOVER</title>
-  <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
-  <link rel="icon" href="/icons/icon-192.png" type="image/png">
-  <link rel="stylesheet" href="/app.css">
-  <script type="module" src="/app.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#091421">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="LiveOver">
+<link rel="manifest" href="/manifest.webmanifest?v=720b5e29a7f4">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=38f25c0e3d25">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=38f25c0e3d25">
+<title>LIVE ∞ OVER · For You</title>
+<link rel="stylesheet" href="/for-you.css?v=65ad42f54e1a">
 </head>
 <body>
-  <style>
-body{margin:0;background:#09182b;color:#fff;font-family:system-ui,sans-serif}
-.feed-shell{position:fixed;inset:0;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);box-sizing:border-box;background:#09182b}
-.feed-top{display:flex;justify-content:center;align-items:center;gap:24px;min-height:48px}
-.feed-top a{color:#aaa;font-size:15px}.feed-top a[aria-current="page"]{border-bottom:2px solid #00F2EA;padding:10px 0}
-.feed-empty{flex:1;display:grid;place-items:center;color:#aaa;font-size:14px}
-.feed-nav{display:flex;justify-content:space-around;align-items:center;min-height:58px;background:#0c1e35;border-top:1px solid #112846;font-size:11px}
-.feed-nav a{display:grid;justify-items:center;gap:4px}.feed-nav b{font-size:23px;font-weight:500}.feed-nav .active{color:#00F2EA}
-.feed-top a,.feed-nav a{color:inherit;text-decoration:none;min-height:44px;display:grid;place-content:center;text-align:center}.feed-nav a{flex:1}.feed-top a[aria-current="page"]{color:#fff}.feed-nav a[aria-current="page"]{color:#00F2EA}
-.feed-empty .create-menu{width:min(90%,360px);display:grid;gap:12px}.create-menu a,.create-menu button{display:grid;place-items:center;min-height:44px;background:#112846;color:white;border:1px solid #0c1e35;border-radius:12px;text-decoration:none;font:inherit}.create-menu video{width:100%;max-height:45dvh;object-fit:contain}.create-menu p{margin:0;text-align:center}
+
+<main id="feed" class="empty" aria-label="For You feed">
+  <div id="empty">Няма публикувано съдържание</div>
+</main>
+
+<header id="topbar">
+  <button id="live-btn" aria-label="LIVE">
+    <svg width="27" height="28" viewBox="0 0 27 28" fill="none" stroke="#fff" stroke-width="1.9">
+      <path d="M8.5 2.5 13.5 7l5-4.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="2" y="7.5" width="23" height="17" rx="3.5"/>
+      <text x="13.5" y="19.6" text-anchor="middle" font-size="7.6" font-weight="800" fill="#fff" stroke="none" letter-spacing=".4">LIVE</text>
+    </svg>
+  </button>
+  <nav id="tabs" aria-label="Feed tabs">
+    <button class="tab" data-tab="community">Community</button>
+    <button class="tab" data-tab="following">Following</button>
+    <button class="tab active" data-tab="for-you">For You</button>
+  </nav>
+  <button id="search-btn" aria-label="Search">
+    <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round">
+      <circle cx="10.5" cy="10.5" r="7"/>
+      <path d="m16 16 5.2 5.2"/>
+    </svg>
+  </button>
+</header>
+
+<div id="post-info" hidden>
+  <div id="post-user"></div>
+  <div id="post-caption"></div>
+  <div id="post-sound" hidden>
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="#fff"><path d="M9 18.5A3.5 3.5 0 1 1 5.5 15c.54 0 1.05.13 1.5.35V5l12-2.4V15a3.5 3.5 0 1 1-2-3.16V6.1L9 7.9v10.6Z"/></svg>
+    <span class="marquee" id="post-sound-name"></span>
+  </div>
+</div>
+
+<aside id="rail">
+  <div id="avatar-wrap">
+    <button id="avatar" aria-label="Profile">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="rgba(255,255,255,.55)"><circle cx="12" cy="8.2" r="4.1"/><path d="M3.6 20.4c1.2-3.7 4.5-5.5 8.4-5.5s7.2 1.8 8.4 5.5c.15.45-.2.9-.68.9H4.28c-.48 0-.83-.45-.68-.9Z"/></svg>
+    </button>
+    <button id="follow-btn" aria-label="Follow">
+      <svg id="follow-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg>
+    </button>
+  </div>
+
+  <button class="rail-btn" id="like-btn" aria-label="Like">
+    <svg width="37" height="35" viewBox="0 0 24 23" fill="currentColor"><path d="M12 21.4S2.6 15.5 2.6 8.9C2.6 5.5 5.1 3 8.1 3c1.7 0 3.2.85 3.9 2.1C12.7 3.85 14.2 3 15.9 3c3 0 5.5 2.5 5.5 5.9 0 6.6-9.4 12.5-9.4 12.5Z"/></svg>
+    <span class="count" id="like-count"></span>
+  </button>
+
+  <button class="rail-btn" id="comments-btn" aria-label="Comments">
+    <svg width="35" height="35" viewBox="0 0 24 24" fill="#fff">
+      <path d="M12 3.2c5 0 9 3.6 9 8.1 0 4.5-4 8.1-9 8.1-.8 0-1.6-.1-2.3-.3L5 21.6l1-3.8C4 16.2 3 14 3 11.3c0-4.5 4-8.1 9-8.1Z"/>
+      <circle cx="8" cy="11.3" r="1.45" fill="#000"/><circle cx="12" cy="11.3" r="1.45" fill="#000"/><circle cx="16" cy="11.3" r="1.45" fill="#000"/>
+    </svg>
+    <span class="count" id="comments-count"></span>
+  </button>
+
+  <button class="rail-btn" id="bookmark-btn" aria-label="Bookmark">
+    <svg width="31" height="35" viewBox="0 0 24 27" fill="currentColor"><path d="M5 2.6A1.6 1.6 0 0 1 6.6 1h10.8A1.6 1.6 0 0 1 19 2.6v21.2c0 .72-.82 1.14-1.4.72L12 20.4l-5.6 4.12c-.58.42-1.4 0-1.4-.72V2.6Z"/></svg>
+    <span class="count" id="bookmark-count"></span>
+  </button>
+
+  <button class="rail-btn" id="share-btn" aria-label="Share">
+    <svg width="36" height="34" viewBox="0 0 26 24" fill="#fff"><path d="M13.4 1.8c.5-.5 1.3-.45 1.75.1l8.4 8.2c.46.45.46 1.18 0 1.63l-8.4 8.2c-.45.55-1.25.6-1.75.1-.26-.26-.4-.62-.4-.98V13C7.3 13.2 4.2 15.2 2.3 19.6c-.2.47-.94.4-1.03-.1C.35 14 3.6 8.9 13 7.4V2.8c0-.36.14-.72.4-1Z"/></svg>
+    <span class="count" id="share-count"></span>
+  </button>
+
+  <button id="sound-disc" aria-label="Sound">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="#fff"><path d="M9 18.5A3.5 3.5 0 1 1 5.5 15c.54 0 1.05.13 1.5.35V5l12-2.4V15a3.5 3.5 0 1 1-2-3.16V6.1L9 7.9v10.6Z"/></svg>
+  </button>
+</aside>
+
+<div id="emoji-panel" aria-label="Emoji"></div>
+
+<form id="comment-bar">
+  <input id="comment-input" type="text" placeholder="Comment..." autocomplete="off" enterkeyhint="send">
+  <button type="button" id="comment-emoji" aria-label="Emoji">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="1.8" stroke-linecap="round">
+      <circle cx="12" cy="12" r="9"/>
+      <circle cx="8.6" cy="9.6" r="1.15" fill="rgba(255,255,255,.85)" stroke="none"/>
+      <circle cx="15.4" cy="9.6" r="1.15" fill="rgba(255,255,255,.85)" stroke="none"/>
+      <path d="M8.2 14.2c1 1.5 2.3 2.3 3.8 2.3s2.8-.8 3.8-2.3"/>
+    </svg>
+  </button>
+  <button type="submit" id="comment-send" aria-label="Send comment">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.5a1.4 1.4 0 0 1 1.4 1.4v10.9l3.5-3.5a1.4 1.4 0 1 1 2 2l-5.9 5.9a1.4 1.4 0 0 1-2 0L5.1 14.3a1.4 1.4 0 1 1 2-2l3.5 3.5V4.9A1.4 1.4 0 0 1 12 3.5Z" transform="rotate(90 12 12)"/></svg>
+  </button>
+</form>
+
+<nav id="bottom-nav" aria-label="Main">
+  <button class="nav-item active" data-nav="home">
+    <svg width="25" height="25" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.1 21 10v9.4A1.6 1.6 0 0 1 19.4 21h-4.2v-6.2H9.8V21H5.6A1.6 1.6 0 0 1 4 19.4V10L12 3.1Z" transform="scale(.94) translate(.8,.4)"/></svg>
+    <span>Home</span>
+  </button>
+  <button class="nav-item" data-nav="friends">
+    <svg width="27" height="25" viewBox="0 0 27 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <circle cx="10" cy="8" r="3.6"/>
+      <path d="M3.4 20.2c.8-3.4 3.4-5.2 6.6-5.2s5.8 1.8 6.6 5.2"/>
+      <path d="M17.6 4.9a3.6 3.6 0 0 1 0 6.4M20.4 15.3c1.7.7 2.8 2.3 3.2 4.9"/>
+    </svg>
+    <span>Friends</span>
+  </button>
+  <button class="nav-item" id="plus-btn" aria-label="Create">
+    <span id="plus-shape">
+      <span class="side l"></span><span class="side r"></span>
+      <span class="core">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="3.2" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg>
+      </span>
+    </span>
+  </button>
+  <button class="nav-item" data-nav="inbox">
+    <span class="badge-wrap">
+      <svg width="26" height="25" viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round">
+        <path d="M4.6 3.4h16.8A2.6 2.6 0 0 1 24 6v9.2a2.6 2.6 0 0 1-2.6 2.6H12l-5.4 4v-4H4.6A2.6 2.6 0 0 1 2 15.2V6a2.6 2.6 0 0 1 2.6-2.6Z"/>
+        <path d="M8.6 10.6h8.8" stroke-linecap="round"/>
+      </svg>
+      <span class="dot" id="inbox-dot"></span>
+    </span>
+    <span>Inbox</span>
+  </button>
+  <button class="nav-item" data-nav="profile">
+    <svg width="24" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <circle cx="12" cy="7.8" r="3.9"/>
+      <path d="M4.6 20.4c1-3.6 3.9-5.4 7.4-5.4s6.4 1.8 7.4 5.4"/>
+    </svg>
+    <span>Profile</span>
+  </button>
+</nav>
+
+<div class="sheet-wrap" id="comments-sheet">
+  <div class="sheet-bg" data-close></div>
+  <section class="sheet" aria-label="Comments">
+    <div class="sheet-head"><span id="comments-title">Comments</span>
+      <button class="sheet-close" data-close aria-label="Close">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="m5 5 14 14M19 5 5 19"/></svg>
+      </button>
+    </div>
+    <div class="sheet-body" id="comments-list"></div>
+  </section>
+</div>
+
+<div class="sheet-wrap" id="create-sheet">
+  <div class="sheet-bg" data-close></div>
+  <section class="sheet" aria-label="Create">
+    <div class="sheet-head"><span>Create</span>
+      <button class="sheet-close" data-close aria-label="Close">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="m5 5 14 14M19 5 5 19"/></svg>
+      </button>
+    </div>
+    <div class="sheet-body">
+      <button id="upload-btn">Upload video or photo</button>
+      <input id="upload-input" type="file" accept="video/*,image/*" hidden>
+    </div>
+  </section>
+</div>
+
+<section id="panel" aria-label="Panel">
+  <div id="panel-head"><button id="panel-back" aria-label="Back">‹</button><div id="panel-title"></div></div>
+  <div id="panel-body"></div>
+</section>
+
+<div id="search-overlay" aria-label="Search">
+  <div id="search-row">
+    <button id="search-back" aria-label="Back">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4.5 7 12l7.5 7.5"/></svg>
+    </button>
+    <label id="search-field">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5.2 5.2"/></svg>
+      <input id="search-input" type="search" placeholder="Search" autocomplete="off" enterkeyhint="search">
+    </label>
+    <button id="search-go">Search</button>
+  </div>
+  <div id="search-results"></div>
+</div>
+
+<div id="toast" role="status"></div>
+
+<script src="/app.js?v=294cf99b734e" defer></script>
+
+<!-- LIVEOVER_REFRESH_BLOCK_V25 -->
+<style id="liveover-refresh-style">
+#liveover-update-bar{position:fixed;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:9999;display:none;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:14px;background:rgba(18,18,22,0.96);border:1px solid rgba(255,255,255,0.16);color:#fff;font:600 13px/1.25 system-ui,-apple-system,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+#liveover-update-bar.show{display:flex}
+#liveover-update-bar .lo-actions{display:flex;gap:8px;flex-shrink:0}
+#liveover-update-bar button{border:0;border-radius:999px;padding:7px 12px;font:700 12px/1 system-ui,-apple-system,sans-serif;cursor:pointer}
+#liveover-reload-btn{background:#00B8A9;color:#fff}
+#liveover-dismiss-btn{background:rgba(255,255,255,.14);color:#fff}
 </style>
-<main class="feed-shell"><header class="feed-top"><a href="#feed/live">LIVE</a><a href="#feed/following">Following</a><a href="#feed/for-you" aria-current="page">For You</a></header><section class="feed-empty">Все още няма видеа</section><nav class="feed-nav" aria-label="Основна навигация"><a href="#feed/for-you" aria-current="page">Лента</a><a href="#shop">SHOP</a><a href="#camera">Създай</a><a href="#messages">Входящи</a><a href="#profile">Профил</a></nav></main>
-<script>
-(()=>{const pages={"#feed/for-you":"Все още няма видеа","#feed/live":"LIVE — все още няма активни предавания","#feed/following":"Following — все още няма видеа","#shop":"SHOP — каталогът още не е свързан","#camera":"Създаване — камерата още не е свързана","#messages":"Входящи — услугата още не е свързана","#profile":"Профил — входът още не е свързан"};let stream=null,epoch=0;async function camera(video,status){const token=++epoch;try{const next=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user"},audio:false});if(token!==epoch){next.getTracks().forEach(t=>t.stop());return;}stream=next;video.srcObject=stream;await video.play();status.textContent="Камерата е включена";}catch(e){if(token===epoch)status.textContent="Камерата не е достъпна: "+e.name;}}function render(){epoch++;if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}const route=Object.hasOwn(pages,location.hash)?location.hash:"#feed/for-you";const panel=document.querySelector(".feed-empty");panel.textContent=pages[route];if(route==="#camera"){panel.innerHTML='<section class="create-menu"><h2>Създай</h2><video autoplay muted playsinline></video><button type="button" id="start-camera">Включи камерата</button><button type="button" id="stop-camera">Изключи камерата</button><p role="status">Камерата е изключена</p><a href="#feed/live">LIVE</a><a href="#shop">SHOP</a></section>';const video=panel.querySelector("video"),status=panel.querySelector("[role=status]");panel.querySelector("#start-camera").onclick=()=>{if(!stream)camera(video,status);};panel.querySelector("#stop-camera").onclick=()=>{epoch++;if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null;status.textContent="Камерата е изключена";};}document.querySelector(".feed-top").style.visibility=route.startsWith("#feed/")?"visible":"hidden";document.querySelectorAll(".feed-shell a").forEach(a=>{const active=a.getAttribute("href")===route||(a.closest(".feed-nav")&&a.getAttribute("href")==="#feed/for-you"&&route.startsWith("#feed/"));if(active)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});}addEventListener("hashchange",render);render();})();
-</script>
+<div id="liveover-update-bar" role="status" aria-live="polite">
+  <span>Nova versiya v51 e nalichna</span>
+  <div class="lo-actions">
+    <button id="liveover-reload-btn" type="button">Obnovi</button>
+    <button id="liveover-dismiss-btn" type="button">Po-kasno</button>
+  </div>
+</div>
+
 </body>
 </html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
